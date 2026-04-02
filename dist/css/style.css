@@ -1,0 +1,865 @@
+/* ============================================================
+   PORTFOLIO UTS — BAMBANG SAPUTRA
+   SOAL 4: Mengganti seluruh Warna — dari hijau #00cba9 ke Dark Navy + Gold
+   SOAL 2: Mengganti Font — dari Poppins ke Playfair Display + DM Sans
+   ============================================================ */
+
+/* ── CSS Variables ── */
+:root {
+    /* SOAL 4: Palet warna baru — Dark Navy & Gold */
+    --navy-deep:   #0a1220;      /* Background paling gelap */
+    --navy-dark:   #0f1923;      /* Background section utama */
+    --navy-mid:    #162032;      /* Surface / card */
+    --navy-light:  #1a3a5c;      /* Footer, aksen biru */
+    --navy-border: rgba(255,255,255,0.08); /* Border tipis */
+
+    --gold:        #c9a84c;      /* Aksen emas utama */
+    --gold-light:  #e2c67a;      /* Emas terang (hover) */
+    --gold-dim:    rgba(201,168,76,0.12); /* Emas transparan */
+
+    --white:       #ffffff;
+    --text-body:   #94a3b8;      /* Teks paragraf */
+    --text-muted:  #5a7a99;      /* Teks redup */
+
+    /* SOAL 2: Font baru */
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body:    "DM Sans", sans-serif;
+    --font-mono:    "DM Mono", monospace;
+
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    /* SOAL 2: Font keseluruhan diganti ke DM Sans */
+    font-family: var(--font-body);
+    background-color: var(--navy-dark);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+.container {
+    width: min(88%, 1200px);
+    margin-inline: auto;
+}
+
+/* ── TOMBOL ── */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s var(--ease);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s var(--ease);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+    margin-bottom: 56px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    /* SOAL 2: Font judul Playfair Display */
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-body);
+    font-size: 15px;
+    font-weight: 300;
+}
+
+/* ── SCROLL TO TOP ── */
+.scroll-up {
+    position: fixed;
+    bottom: -70px;
+    right: 36px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.4s var(--ease);
+    z-index: 500;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+}
+
+.scroll-up.scroll-active {
+    bottom: 36px;
+    opacity: 1;
+}
+
+.scroll-up:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.scroll-up a {
+    color: var(--navy-deep);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+/* ── NAVBAR ── */
+/* SOAL 1: Navbar dengan brand logo + menu tambahan + tombol CTA */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: rgba(10, 18, 32, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--navy-border);
+    transition: padding 0.3s;
+}
+
+.navbar-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Brand kiri, menu tengah, CTA kanan */
+}
+
+/* SOAL 1: Logo brand baru */
+.nav-brand {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -1px;
+}
+
+.nav-brand span {
+    color: var(--gold);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+}
+
+.menu li a {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-body);
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* Underline animasi pada menu item */
+.menu li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s var(--ease);
+}
+
+.menu li a:hover {
+    color: var(--white);
+}
+
+.menu li a:hover::after {
+    width: 100%;
+}
+
+/* SOAL 1: Tombol CTA baru di navbar */
+.nav-cta {
+    padding: 9px 22px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 4px;
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s var(--ease);
+}
+
+.nav-cta:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+}
+
+/* ── HERO ── */
+header {
+    position: relative;
+    background: var(--navy-deep);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Efek grid di background hero */
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+}
+
+.hero {
+    padding-top: 120px;
+    padding-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-box {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+}
+
+/* Dekorasi lingkaran cahaya di background */
+.hero-deco {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.hero-deco-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    top: -100px; right: -80px;
+}
+
+.hero-deco-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(26,58,92,0.6) 0%, transparent 70%);
+    bottom: 0; left: 10%;
+}
+
+/* Teks hero */
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+/* Label "Tersedia" kecil */
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.hero-label .fa-circle-dot {
+    font-size: 8px;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Judul hero dengan font display */
+.hero h1 {
+    /* SOAL 2: Font Playfair Display */
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 90px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+/* SOAL 6: Animasi hero — nama dengan efek typed + warna emas */
+.hero-name {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* Kursor berkedip untuk animasi typed */
+.hero-cursor {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 300;
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-role {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-body);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.hero-role .amp {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    max-width: 380px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Gambar hero */
+.hero-img-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-img-wrap img {
+    width: 300px;
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+    filter: grayscale(10%);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+
+/* Ring dekoratif mengelilingi foto */
+.hero-img-ring {
+    position: absolute;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ring-rotate 12s linear infinite;
+}
+
+.hero-img-ring::before {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -5px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--gold);
+}
+
+@keyframes ring-rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── WAVE DIVIDER ── */
+.wave-divider {
+    line-height: 0;
+    margin-top: -2px;
+}
+
+.wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 80px;
+}
+
+.wave-flip {
+    transform: scaleY(-1);
+}
+
+/* ── SECTION TENTANG ── */
+/* SOAL 4: Warna section tentang diubah ke navy dark */
+.tentang {
+    background-color: var(--navy-dark);
+    padding: 100px 0 80px;
+    position: relative;
+}
+
+.tentang-box {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+/* Gambar tentang */
+.tentang-img-wrap {
+    position: relative;
+}
+
+.tentang-img-wrap img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 8px;
+    filter: grayscale(15%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 2;
+}
+
+/* Badge "3+ Tahun" mengambang di sudut foto */
+.img-badge {
+    position: absolute;
+    bottom: -16px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: center;
+    z-index: 3;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+}
+
+.img-badge span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.img-badge small {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    line-height: 1.3;
+}
+
+/* Teks tentang */
+.tentang-text p {
+    color: var(--text-body);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    text-align: justify;
+    margin-bottom: 32px;
+}
+
+.tentang-text p span {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Tools section */
+.tools-section {
+    padding-top: 60px;
+    border-top: 1px solid var(--navy-border);
+}
+
+.tools-section h3 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.tools-section > p {
+    color: var(--text-body);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.tools-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    transition: all 0.3s var(--ease);
+    cursor: default;
+}
+
+.tools-box:hover {
+    background: var(--gold-dim);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-3px);
+}
+
+.tools-box img {
+    width: 40px; height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.tools-desc h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    transition: color 0.3s;
+}
+
+.tools-desc p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.tools-box:hover .tools-desc h4 {
+    color: var(--gold-light);
+}
+
+/* ── SECTION PROYEK ── */
+/* SOAL 4: Warna proyek ke navy-deep */
+.proyek {
+    padding: 100px 0;
+    background: var(--navy-deep);
+    position: relative;
+}
+
+.proyek-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Card proyek */
+.proyek-box .box {
+    background: var(--navy-mid);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s var(--ease);
+}
+
+.proyek-box .box:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+
+/* Wrapper gambar proyek */
+.proyek-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+}
+
+.proyek-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+    filter: brightness(0.85);
+}
+
+.proyek-box .box:hover .proyek-img-wrap img {
+    transform: scale(1.05);
+}
+
+/* Badge kategori di atas gambar */
+.proyek-tag {
+    position: absolute;
+    top: 14px; left: 14px;
+    padding: 4px 12px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Metadata proyek */
+.proyek-desc {
+    padding: 24px;
+}
+
+.proyek-desc h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.proyek-desc p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* SOAL 7: Tombol proyek diaktifkan */
+.proyek-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.proyek-btn a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s var(--ease);
+}
+
+/* Tombol "Lihat Website" — solid emas */
+.proyek-btn a:first-child {
+    background: var(--gold);
+    color: var(--navy-deep);
+}
+
+.proyek-btn a:first-child:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+}
+
+/* Tombol "Github" — outline */
+.proyek-btn a:last-child {
+    border: 1px solid var(--navy-border);
+    color: var(--text-body);
+}
+
+.proyek-btn a:last-child:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* ── WAVE FOOTER ── */
+.wave-footer {
+    line-height: 0;
+    margin-bottom: -2px;
+}
+
+.wave-footer svg {
+    display: block;
+    width: 100%;
+    height: 80px;
+}
+
+/* ── FOOTER ── */
+/* SOAL 4: Warna footer ke navy-light (biru gelap) */
+/* SOAL 8: Copyright berisi nama & NIM */
+/* SOAL 9: Icon email ditambahkan */
+footer {
+    background-color: var(--navy-light);
+    padding: 40px 0;
+}
+
+.footer-inner {
+    width: min(88%, 1200px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.footer-logo span { color: var(--gold); }
+
+.footer-brand p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+}
+
+/* SOAL 8: Teks copyright dengan nama & NIM */
+.copyright {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+}
+
+.copyright span {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* SOAL 5 & 9: Icon sosial media termasuk email */
+.social {
+    display: flex;
+    gap: 8px;
+}
+
+.social a {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s var(--ease);
+}
+
+.social a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+    transform: translateY(-3px);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .menu { gap: 24px; }
+    .nav-cta { display: none; }
+
+    .hero-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    .hero-img-wrap { order: -1; }
+
+    .hero-desc { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+
+    .tentang-box {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .tentang-img-wrap img { max-width: 260px; }
+}
+
+@media (max-width: 768px) {
+    .menu { gap: 16px; }
+
+    .proyek-box {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .tools {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 475px) {
+    .hero h1 { font-size: 48px; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .scroll-up { right: 20px; }
+
+    .menu {
+        display: none; /* Di layar sangat kecil sembunyikan menu */
+    }
+}
